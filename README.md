@@ -40,4 +40,4 @@ This is an independent educational portfolio. It does not represent actual Henke
 
 ## Project Status
 
-Stage 1 — Project Charter: In development.
+Stage 1 — Project Charter: completed.
