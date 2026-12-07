@@ -178,3 +178,93 @@ The simulated project will follow the same logic.
 **Next deliverable:** Synthetic Dataset V1 and Data Quality Assessment.
 
 **Disclaimer:** All process variables, measurement assumptions, and future datasets are independently designed for educational simulation. They do not represent actual Henkel specifications or production records.
+##  Measurement Procedure — Simulation Assumptions
+
+**Important note:** The following test conditions are defined exclusively for this independent synthetic portfolio project. They are illustrative assumptions and do not represent Henkel's internal test procedures, product specifications, or validated laboratory methods.
+
+### A. Viscosity Measurement
+
+| Parameter | Simulation Setting |
+|---|---|
+| Instrument | Brookfield-type rotational viscometer |
+| Viscometer configuration | RV |
+| Spindle | RV No. 4 (initial assumption) |
+| Rotational speed | 20 RPM |
+| Sample temperature | 25 ± 0.5 °C |
+| Sample volume | 500 mL |
+| Conditioning time | 30 minutes |
+| Reading time | After 60 seconds of rotation |
+| Replicates | 3 measurements |
+| Reporting unit | mPa·s |
+
+**Measurement procedure:**
+1. Collect a representative adhesive sample from the batch.
+2. Transfer 500 mL into the designated measurement container.
+3. Condition the sample at 25 ± 0.5 °C for 30 minutes.
+4. Attach the specified spindle and set the viscometer to 20 RPM.
+5. Ensure the spindle is correctly immersed and centered.
+6. Record viscosity after 60 seconds of rotation.
+7. Repeat the measurement three times using the defined sampling procedure.
+8. Calculate the average and standard deviation.
+
+The spindle and rotational speed are provisional simulation settings. In actual laboratory testing, the spindle-speed combination must be verified against the instrument's acceptable torque range. The instrument model, container geometry, spindle, RPM, and measurement time must be documented.
+
+### B. Bond Strength Measurement
+
+**Test method:** Single-lap shear test using rigid PVC adherends.
+
+| Parameter | Simulation Setting |
+|---|---|
+| Test instrument | Universal Testing Machine (UTM) |
+| Substrate | Rigid PVC |
+| Specimen dimensions | 25 × 100 mm |
+| Bond overlap | 25 × 12.5 mm |
+| Curing time | 7 days |
+| Curing temperature | 23 ± 2 °C |
+| Relative humidity | 50 ± 5% RH |
+| Crosshead speed | 5 mm/min |
+| Replicates | 3 specimens per batch |
+| Reporting unit | MPa |
+
+**Measurement procedure:**
+1. Prepare PVC adherends with consistent dimensions and surface preparation.
+2. Apply adhesive using a consistent application procedure.
+3. Assemble the specimens with a controlled overlap area.
+4. Cure the bonded specimens for 7 days under the specified conditions.
+5. Load each specimen in the UTM using a single-lap shear configuration.
+6. Record the maximum load at failure.
+7. Calculate apparent shear strength for each specimen.
+8. Report the mean, standard deviation, and observed failure mode.
+
+**Calculation:**
+
+Apparent shear strength = Maximum failure load / Bond overlap area
+
+\[
+\tau = \frac{F_{\max}}{A}
+\]
+
+Where:
+- τ = apparent shear strength (MPa)
+- Fmax = maximum failure load (N)
+- A = bonded overlap area (mm²)
+
+The proposed test is an educational simulation protocol and must not be described as fully compliant with ASTM D3163 without verification of all applicable standard requirements.
+
+### C. Measurement Data Recording
+
+The following information must be retained for traceability:
+
+- Batch ID
+- Sample ID
+- Test date
+- Instrument identification
+- Operator identification
+- Test temperature
+- Measurement settings
+- Individual replicate results
+- Average result
+- Standard deviation
+- Deviations or abnormal observations
+
+All test results must be traceable to their original batch and measurement records.
