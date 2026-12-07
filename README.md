@@ -28,7 +28,7 @@ The project demonstrates an end-to-end quality improvement cycle, from manufactu
 3. Baseline SPC and Capability Analysis
 4. Root Cause Investigation
 5. DOE and Process Improvement
-6. Machine Learning and Model Validation
+6. Machine Learning and Model Calibration
 7. Business Case and Management Decision
 8. Control Plan and Effectiveness Verification
 
