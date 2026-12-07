@@ -1,323 +1,222 @@
-Reducing Batch-to-Batch Quality Variation in Water-Based Polymer Adhesive Manufacturing
+# Project Charter
+## Multivariate Quality Monitoring and Process Fault Detection in Adhesive Manufacturing
 
-Role simulated: Quality Supervisor
-Industry: Adhesives & Specialty Chemicals
-Project type: Quality Improvement / Process Quality / Data-Driven Decision Making
-Data classification: Fully synthetic — not Henkel production data
-Project status: Project Charter — Initial Definition
+**Project Type:** Quality Engineering / Statistical Process Monitoring / Process Analytics  
+**Industry:** Water-Based Polymer Adhesive Manufacturing  
+**Project Status:** Portfolio Development – Synthetic Data Simulation  
+**Version:** 2.0
 
-1. Executive Summary
+---
 
-This project simulates a Quality Supervisor-led investigation into batch-to-batch quality variation in a water-based polymer adhesive manufacturing process.
+## 1. Project Background
 
-The project focuses on understanding and controlling product quality variation through laboratory testing, statistical process control, root cause analysis, designed experiments, and predictive analytics.
+Manufacturing quality is influenced by interactions among raw material properties, process parameters, equipment conditions, and environmental factors.
 
-The Quality Supervisor is responsible for coordinating the investigation, evaluating evidence, developing improvement proposals, and verifying the effectiveness of approved actions.
+Conventional quality monitoring often relies on individual process variables and product characteristics using univariate Statistical Process Control (SPC).
 
-Changes to product specifications, manufacturing formulations, and critical process parameters require approval from the relevant authorized functions, including Production, Technical/R&D, and Plant or Quality Management.
+Although univariate SPC is useful for detecting individual variable deviations, it may not adequately identify abnormal relationships among multiple variables.
 
-The final objective is to provide management with a technically validated and financially justified improvement proposal.
+A process can exhibit an abnormal multivariate condition even when individual variables remain within their respective control limits.
 
-2. Business Problem
+Examples include:
 
-In batch-based adhesive manufacturing, variation in raw material characteristics, mixing conditions, and process execution may contribute to inconsistent finished-product properties.
+- A combination of mixing temperature and mixing speed that produces an abnormal process condition.
+- A change in the correlation between mixing torque and process temperature.
+- A raw material variation that interacts with mixing time and affects final viscosity.
+- A shift in the overall process covariance structure without a clear individual variable excursion.
 
-Potential consequences include:
+Therefore, this project proposes an integrated monitoring framework combining conventional SPC, Multivariate Statistical Process Control (MSPC), predictive modeling, and engineering validation.
 
-Increased batch adjustment and rework.
+The project uses a simulated water-based polymer adhesive manufacturing process. All process conditions, specifications, and datasets are educational assumptions and do not represent actual Henkel production data or any specific commercial adhesive formulation.
 
-Delayed product release.
+## 2. Problem Statement
 
-Increased laboratory workload.
+A monitoring system based exclusively on individual variables may fail to identify:
 
-Reduced production efficiency.
+1. Joint deviations involving multiple process variables.
+2. Changes in correlations among process variables.
+3. Interaction effects between raw material properties and operating conditions.
+4. Abnormal multivariate patterns that remain individually within control limits.
+5. Process deviations that precede measurable deterioration in final product quality.
 
-Higher quality-related operating costs.
+The project will investigate whether an integrated multivariate monitoring framework can improve detection and diagnosis of simulated process abnormalities compared with univariate monitoring alone.
 
-Increased risk of customer complaints.
+## 3. Project Objectives
 
-For this simulation, the initial business problem is defined as:
+The primary objective is to develop and evaluate an integrated process-quality monitoring framework.
 
-Unexplained batch-to-batch variation in finished-product viscosity, potentially associated with raw material and manufacturing process variability.
+Specific objectives:
 
-This is a simulated problem statement, not an actual finding from Henkel Pasuruan.
+1. Establish a univariate SPC baseline for selected process and product variables.
+2. Investigate correlations, covariance structure, and interactions among process variables.
+3. Develop PCA-based monitoring using Hotelling T² and Squared Prediction Error (SPE/Q).
+4. Develop a PLS-based model to relate process conditions to product quality.
+5. Compare linear and nonlinear predictive approaches, including PLS, Random Forest, and XGBoost.
+6. Evaluate the detection performance of the monitoring framework under different simulated fault conditions.
+7. Develop a structured diagnostic and engineering-validation workflow.
+8. Translate analytical findings into practical quality-engineering decisions.
 
-3. Project Objectives
+## 4. Project Scope
 
-The project will:
+### Included
 
-Establish a measurable baseline of product quality variation.
+- Simulated water-based polymer adhesive manufacturing process.
+- Raw material, process, in-process, and final product variables.
+- Measurement-system considerations.
+- Univariate SPC.
+- Exploratory multivariate analysis.
+- PCA-based MSPC.
+- Hotelling T² and SPE/Q monitoring.
+- PLS regression for process-to-quality prediction.
+- Machine learning comparison.
+- Fault detection and diagnostic contribution analysis.
+- Engineering interpretation and validation recommendations.
+- Control and monitoring recommendations.
 
-Verify the reliability of laboratory measurement data.
+### Excluded
 
-Determine whether the process is statistically stable.
+- Actual Henkel confidential manufacturing data.
+- Actual commercial adhesive formulation.
+- Production-line implementation.
+- Validated product specifications.
+- Direct modification of manufacturing parameters.
+- Claims of regulatory or customer qualification.
+- Claims that statistical correlation proves physical causation.
 
-Identify potential sources of variation using structured root cause analysis.
+## 5. Process Overview
 
-Evaluate the contribution of raw material and process variables.
+The simulated process represents a generic water-based polymer adhesive manufacturing operation.
 
-Develop and validate improvement proposals through controlled experiments.
+The simplified process flow is:
 
-Evaluate predictive models as supporting tools for quality risk assessment.
+1. Raw material receiving and inspection.
+2. Raw material preparation.
+3. Batch charging.
+4. Mixing and homogenization.
+5. Process monitoring.
+6. Final quality testing.
+7. Batch quality evaluation.
 
-Quantify the financial implications of proposed improvements.
+The project will examine the relationships between raw material characteristics, process conditions, intermediate process behavior, and final product quality.
 
-Establish a control plan for approved improvements.
+## 6. Critical Quality Attributes (CTQs)
 
-Success criteria: The final recommendation must be supported by statistical evidence, technical reasoning, documented risk assessment, and a business impact calculation.
+| CTQ | Measurement | Purpose |
+|---|---|---|
+| Viscosity | mPa·s | Flow and application behavior |
+| pH | pH unit | Chemical condition and stability |
+| Solids content | % | Composition consistency |
+| Bond strength | MPa | Adhesive performance |
+| Appearance | Categorical | Visual product consistency |
 
-Numerical improvement targets will be established after the synthetic baseline has been generated. No improvement result is assumed at this stage.
+These variables are selected for educational modeling purposes. Their actual criticality depends on the adhesive chemistry and intended application.
 
-4. Product and Process Definition
+## 7. Analytical Framework
 
-Simulated product: Water-based polymer adhesive.
+The project will use a layered monitoring architecture.
 
-The project uses a generic water-based adhesive manufacturing archetype. Actual manufacturing sequences and product specifications vary according to polymer chemistry, formulation, and product application.
+### Layer 1 – Measurement Integrity
 
-The project will not claim to reproduce a specific Henkel formulation or proprietary manufacturing process.
+- Measurement procedure review.
+- Repeatability and reproducibility considerations.
+- Data consistency and traceability.
+- Identification of measurement noise and missing data.
 
-5. Critical-to-Quality Characteristics (CTQ)
+### Layer 2 – Univariate Monitoring
 
-CTQ
+- Individual control charts.
+- Process distribution assessment.
+- Individual CTQ monitoring.
+- Identification of isolated variable deviations.
 
-Quality characteristic
+### Layer 3 – Multivariate Process Monitoring
 
-Purpose
+- Correlation and covariance analysis.
+- Principal Component Analysis (PCA).
+- Hotelling T² monitoring.
+- Squared Prediction Error (SPE/Q) monitoring.
+- Contribution analysis for abnormal observations.
 
-CTQ-01
+### Layer 4 – Predictive Quality Modeling
 
-Finished-product viscosity
+- Partial Least Squares Regression (PLSR).
+- Random Forest Regression.
+- XGBoost Regression.
+- Model comparison and validation.
 
-Application and process consistency
+### Layer 5 – Engineering Validation
 
-CTQ-02
+- Physical and chemical interpretation.
+- Investigation of suspected process mechanisms.
+- DOE recommendations for confirming interactions.
+- Evaluation of corrective-action effectiveness.
 
-pH
+## 8. Key Performance Indicators
 
-Chemical condition and product stability
+The monitoring framework will be evaluated using:
 
-CTQ-03
+**Detection performance**
+- Detection rate.
+- False alarm rate.
+- Precision.
+- Recall.
+- F1-score.
 
-Solid content
+**Predictive performance**
+- RMSE.
+- MAE.
+- R².
+- Cross-validation performance.
+- Independent test performance.
 
-Composition consistency
+**Monitoring performance**
+- Hotelling T² signals.
+- SPE/Q signals.
+- Detection of correlation changes.
+- Detection of joint deviations.
+- Diagnostic contribution consistency.
 
-CTQ-04
+These metrics will be evaluated against known simulated fault scenarios. Performance on synthetic data must not be interpreted as evidence of real production performance.
 
-Appearance / homogeneity
+## 9. Project Deliverables
 
-Visible product quality
+1. Project Charter.
+2. Process and Measurement Plan.
+3. Data Dictionary.
+4. Process Mechanism Documentation.
+5. Synthetic Manufacturing Dataset.
+6. Baseline Univariate SPC Analysis.
+7. Multivariate PCA Monitoring.
+8. Hotelling T² and SPE/Q Evaluation.
+9. PLS and Machine Learning Models.
+10. Fault Detection and Diagnostic Report.
+11. Engineering Validation Recommendations.
+12. Final Quality Monitoring Framework.
 
-CTQ-05
+## 10. Project Limitations
 
-Bond strength
+This project uses simulated data to demonstrate analytical methods.
 
-Functional adhesive performance
+The simulation includes predefined relationships and abnormal process scenarios. Consequently, the results demonstrate methodological capability rather than verified industrial performance.
 
-The initial primary response variable is finished-product viscosity.
+The following limitations must be acknowledged:
 
-The remaining characteristics will be incorporated as supporting quality responses and constraints.
+- Simulated relationships may not fully represent actual adhesive chemistry.
+- Statistical signals do not independently establish root causes.
+- Contribution analysis identifies variables associated with a signal, not causal responsibility.
+- Predictive performance depends on the simulated data-generating process.
+- Real implementation requires actual measurement-system validation, process knowledge, and production data.
 
-Actual measurement methods, units, acceptance limits, and testing conditions will be defined in the subsequent measurement-system and dataset design stages.
+## 11. Expected Outcome
 
-No numerical product specification is assumed to be an actual Henkel specification.
+The expected outcome is an integrated monitoring framework that demonstrates how univariate and multivariate methods can complement each other.
 
-6. Project Scope
+The framework should identify abnormal process behavior, investigate relationships among variables, predict potential quality deterioration, and support engineering validation.
 
-Included:
+The final objective is not simply to produce a highly accurate prediction model, but to demonstrate a structured approach to manufacturing process-quality monitoring and technical decision-making.
 
-Incoming raw material inspection.
+---
 
-Batch manufacturing records.
-
-Process parameter monitoring.
-
-Laboratory measurement and data integrity.
-
-SPC and process capability analysis.
-
-Root cause analysis.
-
-FMEA.
-
-Hypothesis testing and DOE.
-
-PLSR, Random Forest, and Gradient Boosting evaluation.
-
-Process validation.
-
-Quality control plan.
-
-Business case and management recommendation.
-
-Excluded:
-
-Modification of proprietary product formulations.
-
-Unapproved changes to manufacturing parameters.
-
-Actual Henkel production data.
-
-Direct implementation of changes without management authorization.
-
-Claims of actual cost savings or production improvement.
-
-7. Preliminary Process Map
-
-Raw material receiving.
-
-Incoming material inspection.
-
-Raw material weighing and preparation.
-
-Material charging.
-
-Mixing and dispersion.
-
-Process monitoring and adjustment.
-
-Sampling and in-process laboratory testing.
-
-Final product adjustment, if authorized.
-
-Finished-product laboratory testing.
-
-Quality disposition: release, hold, or further investigation.
-
-Packaging and finished-goods transfer.
-
-The detailed process sequence will be refined when the process-variable structure is developed.
-
-8. Project Governance and Decision Authority
-
-Function
-
-Responsibility
-
-Quality Supervisor
-
-Lead investigation, analyze quality performance, develop proposals, coordinate verification
-
-QC / Laboratory
-
-Perform testing, maintain measurement records, report deviations
-
-Production Supervisor
-
-Provide process records and coordinate approved operational trials
-
-Production Manager
-
-Evaluate production feasibility and operational impact
-
-Technical / R&D
-
-Evaluate chemical and product-performance implications
-
-Engineering / Maintenance
-
-Evaluate equipment and instrumentation implications
-
-Quality / Plant Manager
-
-Approve actions according to the company's authority matrix
-
-The Quality Supervisor does not independently authorize changes outside the assigned authority.
-
-9. Improvement Decision Framework
-
-Every proposed action will be assessed using five dimensions:
-
-Quality impact.
-
-Technical and scientific validity.
-
-Operational feasibility.
-
-Financial impact.
-
-Implementation risk.
-
-Management may:
-
-Approve the proposal.
-
-Request additional evidence or a limited trial.
-
-Defer the proposal.
-
-Reject the proposal.
-
-The Quality Supervisor must document the decision, maintain appropriate quality controls, and monitor the issue according to its risk.
-
-10. Expected Deliverables
-
-Deliverable
-
-Evidence of completion
-
-Baseline quality report
-
-Batch variation and quality performance
-
-Measurement system report
-
-Measurement reliability assessment
-
-SPC and capability report
-
-Stability and capability assessment
-
-Root cause investigation
-
-Evidence-based cause evaluation
-
-FMEA
-
-Risk assessment and prioritization
-
-DOE report
-
-Controlled experiment results
-
-Predictive analytics report
-
-Model comparison and validation
-
-Improvement proposal
-
-Technical and financial justification
-
-Management decision record
-
-Approval, rejection, or deferral
-
-Validation and control plan
-
-Effectiveness verification and monitoring
-
-11. Project Completion Criteria
-
-The project is considered complete when:
-
-The baseline is established and traceable.
-
-Measurement reliability is evaluated.
-
-Major sources of variation are investigated.
-
-Proposed actions are supported by evidence.
-
-Predictive models are validated independently of training data.
-
-Technical constraints are respected.
-
-Financial implications are quantified.
-
-Management decisions are documented.
-
-A sustainable control plan is proposed.
-
-Final expected output: A complete Quality Supervisor case study demonstrating the ability to translate laboratory and manufacturing data into controlled improvement proposals and management decisions.
-
-Disclaimer: This is an independently developed synthetic portfolio project for professional demonstration. It is not an internal Henkel document, does not use Henkel confidential data, and does not claim actual improvement results from Henkel operations.
+**Project Owner:** Portfolio Developer  
+**Document Version:** 2.0  
+**Data Classification:** Synthetic / Educational
